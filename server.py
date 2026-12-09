@@ -49,24 +49,24 @@ def ask_local(question: str):
 def second_opinion(question: str) -> str:
     """Ask a small local model to look at something independently, and return what it said.
 
-    Use it as a smell detector on material you can paste into the question.
-    Does this block of code look wrong. Is this sentence ambiguous. Is
-    something missing here. It is good at noticing that something is off.
+    Measured on 17 real bugs inside realistic functions of about 26 lines: the
+    3B found 0 and the 8B found 3, against a random-guessing baseline of 11%
+    and 7%. The 3B is worse than chance. Neither ever named the right line and
+    only the right line, in 34 attempts.
 
-    Do not use it for recall. On facts, dates and definitions it is fluent and
-    confidently wrong, and the larger model is worse because its errors wear
-    correct technical vocabulary.
+    Do not use it to find bugs. Do not use it for facts, dates or definitions,
+    where it is fluent and confidently wrong.
 
-    Measured on a planted bug: it found the right lines, stated the mechanism
-    exactly backwards, and proposed a fix naming an attribute that does not
-    exist. That is the shape to expect.
+    Every reply arrives perfectly formatted and carries a confidence label.
+    That shape is not evidence. It was 100% on format while close to noise on
+    content.
 
-    So treat the location as informative and the explanation as unreliable.
-    Verify anything it claims before acting on it, and never quote it as a
-    source. Disagreement means look again, not that it is right.
+    What it is genuinely useful for is currently unproven. Until something
+    measures a task where it beats chance, treat any answer as a prompt to go
+    and check, never as information, and never quote it as a source.
 
     It never sees your reasoning, so it is independent rather than agreeable.
-    Takes ten to sixty seconds.
+    Takes two to sixty seconds.
     """
     try:
         answer, seconds = ask_local(question)
