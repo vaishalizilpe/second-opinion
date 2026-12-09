@@ -24,7 +24,11 @@ input and output. That is the whole transport. No port, no auth, no network.
 
 ```
 ollama pull llama3.1:8b
-python3.11 -m venv .venv
+
+# Any Python 3.11 or newer. If `python3 --version` is older, pass the full
+# path to one that is not, such as ~/.pyenv/versions/3.11.8/bin/python
+python3 -m venv .venv
+
 .venv/bin/pip install "mcp[cli]"
 .venv/bin/mcp dev server.py          # poke it by hand in the Inspector
 ```
