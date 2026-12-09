@@ -79,12 +79,52 @@ It rewrote the bug at O(n log n) instead of O(n). It also warned that the fix
 would fail if the value were absent from the list, which cannot happen here,
 so it flagged an impossible risk while standing on the real one.
 
-**The failure is the same both times.** Correct that something is wrong. Wrong
-about what. Fix that is useless or actively harmful.
+**The failure looked the same both times.** Correct that something is wrong.
+Wrong about what. A fix that is useless or actively harmful.
 
-That consistency is what makes it usable. A tool that fails unpredictably is
-dangerous. A tool that is reliably right about where and reliably wrong about
-why is a narrow instrument, and the tool description says so.
+So I wrote here that the tool is reliably right about **where** and reliably
+wrong about **why**, and that this makes it a narrow but usable instrument.
+
+## That conclusion was wrong, and here is the measurement that killed it
+
+Those two snippets were **two lines and six lines long**. On code that short,
+pointing at the lines is close to unavoidable. The result measured the length
+of the snippet, not the model.
+
+Tested properly, on 17 real bugs taken from my own repositories and embedded in
+realistic functions of about 26 lines each, with the three questions that cannot
+be answered from the snippet alone removed:
+
+```
+                      llama3.2:3b    llama3.1:8b
+fair cases                     14             14
+found the bug                   0             3        21%
+mean lines named              3.1            1.8       of ~26
+random guessing would score    11%             7%
+named the right line only       0              0
+output in correct format      100%           100%
+```
+
+**The 3B is worse than chance.** It names three lines out of twenty six and
+hits nothing. Guessing would do better.
+
+**The 8B is about three times chance.** Real signal, and weak.
+
+**Neither ever named the right line and only the right line.** Not once in 34
+attempts.
+
+**And both produced perfect, confident output every single time.** The format
+is immaculate. A tidy `CONFIDENCE: medium` on every reply. The shape makes it
+look trustworthy and the content is close to noise.
+
+The measurement lives at
+[bug-spotter](https://github.com/vaishalizilpe/bug-spotter), including the
+first version of it, which reported 82% and was measuring snippet length.
+
+**What this tool is actually good for is currently unproven.** The one thing it
+was measured on, it failed. That is left standing here rather than quietly
+rewritten, because a repo that only records the results that worked is not
+worth reading.
 
 ## Bigger is not safer
 
